@@ -14,6 +14,8 @@ Field|Type|Description
 phone|String|用户手机号
 password|String|用户密码（SSH明文）
 
+e.g. {"phone": "15012345678", "password": "tianqibucuo"}
+
 Response:
 
 
@@ -58,6 +60,9 @@ Field|Type|Description
 phone|String|用户手机号
 password|String|用户密码（SSH明文）
 username|String|用户名
+
+e.g. {"phone": "15012345678", "password": "tianqibucuo"， “username”: "lfs"}
+
 
 Response:
 
@@ -117,4 +122,5 @@ ErrNo| message
 
 ---
 <div id="fileUpload">上传图片</div>
+
 
