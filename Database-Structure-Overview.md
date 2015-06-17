@@ -26,7 +26,7 @@
 > - timestamp 该项加入表的时间戳
 
 
-##UserActivities
+##ActivityResponses
 用户对应的活动请求
 > - id 默认字段
 > - user_id 用户id
@@ -40,18 +40,19 @@
 > - id 默认字段，用作用户的活动建议识别id
 > - time 建议时间
 > - date 建议日期
-> - location 建议位置
+> - latitude 经度
+> - longitude 纬度
 > - timestamp 该项加入表的时间戳
 
-##Images
+##resources
 映射图片资源地址
 > - id 默认字段，用作图片资源识别id
-> - type 图片资源所属类别，可用[activity_image] [user_protrait]
-> - remote_id 图片资源所属类别对应id
+> - res_type 图片资源所属类别，可用[activity_image=0] [user_protrait=1]
+> - res_id 图片资源所属类别对应id
 > - url 图片资源url
 > - timestamp 该项加入表的时间戳
 
-##UserLog
+##user_logs
 用户登陆信息
 > - id 默认字段
 > - user_id 用户id
