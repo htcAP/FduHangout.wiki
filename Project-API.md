@@ -140,6 +140,8 @@ ErrNo|message
 2|目标用户不存在
 3|对方不曾发出好友申请
 
+---
+
 ####4. 用户签名
 
 
@@ -161,6 +163,199 @@ Response:
 
 `{"message":"OK","errNo":0}`
 
+
+####5. 获取用户信息
+
+接口地址：/api/user/get/user
+
+Requset: 
+
+Field|Type|Description
+-----|---|----
+token|String|User token
+user_id|int|user id
+
+
+	getUser = {
+        token: "Hfyd7Nxcn",
+        user_id: 63
+    };
+
+Response:
+
+
+Field|Type|Description
+-----|---|----
+user_id|int|user id
+phone|String| phone
+username|String|username
+signature|String|signature
+is_my_friend|boolean|是否是我的好友
+error|Error Type|error message
+
+	{
+	"user_id":24,
+	"phone":"12345678901",
+	"username":"htc",
+	"signature":"汪！",
+	"is_my_friend":true,
+	"error":{"message":"OK","errNo":0}
+	}
+
+####6. 获取用户好友列表
+
+接口地址：/api/user/get/friend_list
+
+Request:
+
+Field|Type|Description
+-----|---|----
+token|String|User token
+
+
+	getFriendList = {
+        token: "Hfyd7Nxcn"
+    };
+
+Response:
+
+Field|Type|Description
+-----|---|----
+error|Error Type|error message
+friend_list|User Array|the array of friends
+
+`Note: 忽略user中的error和is_my_friend(true)，其他地方可能有类似冗余，同样忽略`
+
+	{
+	"error":{"message":"仅校验通过","errNo":999},
+	"friend_list":
+		[{
+		"user_id":24,
+		"phone":"12345678901",
+		"username":"htc",
+		"signature":"汪！",
+		"is_my_friend":true,
+		"error":{"message":"OK","errNo":0}
+		},{
+		"user_id":24,
+		"phone":"12345678901",
+		"username":"htc",
+		"signature":"汪！",
+		"is_my_friend":true,
+		"error":{"message":"OK","errNo":0}
+		}]
+	}
+
+####7. 修改签名
+
+接口地址：/api/user/signature
+
+Request:
+
+Field|Type|Description
+-----|---|----
+token|String|token
+signature|String|signature to update
+
+
+	signature = {
+        token: "Hfyd7Nxcn",
+        signature: "fsdfds"
+    };
+
+Response:
+
+`{"message":"OK","errNo":0}`
+
+####8. 搜索用户
+
+接口地址：/api/user/search
+
+Request:
+
+Field|Type|Description
+-----|---|----
+token|String|token
+search_text|String|text(phone or username) to search
+
+	search = {
+        token: "Hfyd7Nxcn",
+        search_text: "fsdfds"
+    };
+    
+Response:
+
+Field|Type|Description
+-----|---|----
+error|Error Type|error
+users|User Type|all matched users
+
+`Note: 忽略user中的error`
+
+	{
+	"error":{"message":"OK","errNo":0},
+	"users":
+		[{
+		"user_id":24,
+		"phone":"12345678901",
+		"username":"htc",
+		"signature":"汪！",
+		"is_my_friend":true,
+		"error":{"message":"OK","errNo":0}
+		},{
+		"user_id":24,
+		"phone":"12345678901",
+		"username":"htc",
+		"signature":"汪！",
+		"is_my_friend":true,
+		"error":{"message":"OK","errNo":0}
+		}]
+	}
+
+####9. 导入通讯录
+
+接口地址：/api/user/search_contact
+
+Request:
+
+Field|Type|Description
+-----|---|----
+token|String|token
+phones|String Array|phone numbers of contacts
+
+	search_contact = {
+        token: "Hfyd7Nxcn",
+        phones: ["15012341234", "27495729301", "13636663666"]
+    };
+
+Response:
+
+Field|Type|Description
+-----|---|----
+error|Error Type|error
+users|User Type|users whose phone has registered
+
+`Note: 忽略user中的error`
+
+	{
+	"error":{"message":"OK","errNo":0},
+	"users":
+		[{
+		"user_id":24,
+		"phone":"12345678901",
+		"username":"htc",
+		"signature":"汪！",
+		"is_my_friend":true,
+		"error":{"message":"OK","errNo":0}
+		},{
+		"user_id":24,
+		"phone":"12345678901",
+		"username":"htc",
+		"signature":"汪！",
+		"is_my_friend":true,
+		"error":{"message":"OK","errNo":0}
+		}]
+	}
 
 ---
 
@@ -346,19 +541,41 @@ status|int|活动状态
 
 status:
 
+
 Value|Description
--|-
+----|----
 0|邀请中
 1|邀请结束
 2|活动前and活动时（可以查看好友位置）
 3|活动结束
+
+invite_status
+
+Value|Description
+----|----
+0|暂未回复
+1|接受邀请
+-1|拒绝邀请
+
 
 	{
 	"title":"My Activity",
 	"description":"起来嗨！",
 	"deadline":"2011-10-05T14:48:00.000Z",
 	"error":{"message":"OK","errNo":0},
-	"invites":[32,43,2,54],
+	"invites":[
+		{
+			"user_id":23,
+			"invite_status":-1
+		},
+		{
+			"user_id":32,
+			"invite_status":0
+		},
+		{
+			"user_id":23333,
+			"invite_status":1
+		}],
 	"activity_id":5432,
 	"timeLocations":[
 		{
