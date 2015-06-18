@@ -22,6 +22,12 @@ password|String|用户密码（SSH明文）
 
 Response:
 
+Field|Type|Description
+-----|----|----
+token|String|User token
+error|Error Type|错误信息
+
+`{"token":"fafsdfsdfsd","error":{"message":"OK","errNo":0}}`
 
 ErrNo|message
 -----|------
@@ -31,6 +37,7 @@ ErrNo|message
 101|缺少字段：password
 200|请输入11位手机号
 201|密码长度为6-30位
+
 
 
 ---
@@ -53,6 +60,8 @@ username|String|用户名
 	};
 
 Response:
+
+`{"message":"OK","errNo":0}`
 
 ErrNo|message
 -----|------
@@ -131,6 +140,28 @@ ErrNo|message
 2|目标用户不存在
 3|对方不曾发出好友申请
 
+####4. 用户签名
+
+
+接口地址：/api/user/signature
+
+Request:
+
+Field|Type|Description
+-----|---|----
+token|String|User token
+signature|String|修改的用户签名
+
+	userSignature = {
+		token: "HCVYGWA432SD",
+		signature: "汪汪汪"
+	};
+
+Response:
+
+`{"message":"OK","errNo":0}`
+
+
 ---
 
 ##二、照片上传
@@ -208,7 +239,29 @@ Response:
 
 `{"message":"OK","errNo":0}`
 
-####1.3 添加时间地点
+####1.3 回复邀请
+
+接口地址：/api/activity/post/reply_invite
+
+Request:
+
+Field|Type|Description
+-----|---|----
+token|String|User token
+activity_id|int|活动id
+attend|boolean|是否参加
+
+	reply_invite = {
+		token: "Hfyd7Nxcn",//token
+		activity_id: 123,
+		attend: true
+	};
+
+Response:
+
+`{"message":"OK","errNo":0}`
+
+####1.4 添加时间地点
 
 接口地址: /api/activity/post/time_location
 
@@ -239,7 +292,7 @@ Response:
 
 `{"time_location_id":234,"error":{"message":"OK","errNo":0}}`
 
-####1.4 添加活动照片
+####1.5 添加活动照片
 
 接口地址：/api/activity/post/photo
 
