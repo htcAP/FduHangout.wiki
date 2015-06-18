@@ -16,9 +16,9 @@ password|String|用户密码（SSH明文）
 
 
 	userLogin = {
-        phone: "15012341234",
-        password: "bbbbfe321"
-    };
+		phone: "15012341234",
+		password: "bbbbfe321"
+	};
 
 Response:
 
@@ -47,10 +47,10 @@ password|String|用户密码（SSH明文）
 username|String|用户名
 
 	userRegister = {
-        phone: "15012341234",
-        password: "bbbbfe321",
-        username: "lfs"
-    };
+		phone: "15012341234",
+		password: "bbbbfe321",
+		username: "lfs"
+	};
 
 Response:
 
@@ -89,10 +89,10 @@ target_user|int|目标用户id
 
 
 	friend = {
-        token: "fdsf",
-        target_user: 233
-    };
-    
+		token: "fdsf",
+		target_user: 233
+	};
+	
 Response: 
 
 添加好友:
@@ -144,10 +144,10 @@ data|String(Base64)|照片数据
 
 
 	image = {
-        type: "png",
-        data: "c7zwebr32BDSAxV67THGyguB6t5YgF36erDfgC2GH......."
-    };
-    
+		type: "png",
+		data: "c7zwebr32BDSAxV67THGyguB6t5YgF36erDfgC2GH......."
+	};
+	
 Response:
 
 Field|Type|Description
@@ -155,18 +155,12 @@ Field|Type|Description
 url|String|照片url
 error|Error|error message
 
-	response = {
-		url: "...",
-		error: {
-			ErrNo: 0,
-			message: "success"
-		}
-	}
+`{"error":{"message":"OK","errNo":0},"url":null}`
 
 ---
 ##三、活动
 
-####1. 活动发布
+####1.1 活动发布
 
 接口地址：
 
@@ -174,38 +168,223 @@ Request:
 
 Field|Type|Description
 -----|---|----
+token|String|活动发起者token
 title|String|活动标题
 description|String|活动描述
-token|String|活动发起者token
-invites|String(phone) Array|邀请的好友
+deadline|ISOString|报名截至时间
 
+	add_activity = {
+		token: "Hfyd7Nxcn",//token
+		title: "My Activity",
+		description: "起来嗨!",
+		deadline: "2011-10-05T14:48:00.000Z"//ISOString
+	};
 
+Response:
 
-time|IOSString|活动时间
-images|<a herf="#fileUpload">Url</a> Array|活动图片
-
-
-location|<a herf="LT">Location Type</a>|活动地点
-
-<div id="LT">Location Type: </div>
-
-* String: Text Descripsion
-* Double: Latitude
-* Double: Longitude
-
-Respond: 
-
-ErrNo| message
------|------
-0|无错误
-1|活动标题不能为空
-2|活动时间不能为空
-3|活动地点文字描述不能为空
-4|活动地点坐标不能为空
-5|邀请的好友不能为空
-233|其他错误（返回文字描述）
+`{"activity_id":0,"error":{"message":"OK","errNo":0}}`
 
 ---
-<div id="fileUpload">上传图片</div>
+
+####1.2 邀请好友
+
+接口地址： /api/activity/post/invite
+
+Request:
+
+Field|Type|Description
+-----|---|----
+token|String|活动发起者token
+activity_id|int|活动id
+invites|int array|邀请的好友
+
+	invite_user = {
+		token: "Hfyd7Nxcn",//token
+		activity_id: 123,
+		invites: [23, 4234, 5342, 52, 234, 3]//list of user_id
+	};
+	
+Response:
+
+`{"message":"OK","errNo":0}`
+
+####1.3 添加时间地点
+
+接口地址: /api/activity/post/time_location
+
+Request:
+
+Field|Type|Description
+-----|---|----
+token|String|活动发起者token
+activity_id|int|活动id
+time|Two Time|活动开始时间、结束时间
+location|Location Time|活动地点描述、坐标
+
+	time_location = {
+		token: "Hfyd7Nxcn",//token
+		time: {
+			start_time: "2011-10-05T14:48:00.000Z",
+			end_time: "2011-10-05T14:48:00.000Z"
+		},
+		location: {
+			latitude: 123123.4324,
+			longitude: 313213.4324,
+			place: "Shanghai"
+		},
+		activity_id: 233
+	};
+	
+Response:
+
+`{"time_location_id":234,"error":{"message":"OK","errNo":0}}`
+
+####1.4 添加活动照片
+
+接口地址：/api/activity/post/photo
+
+Request:
+
+Field|Type|Description
+-----|---|----
+token|String|活动发起者token
+activity_id|int|活动id
+url|String|活动照片url
+
+	add_activity_photos = {
+		token: "Hfyd7Nxcn",//token
+		url: 'hahahaha.png',
+		activity_id: 233
+	};
+
+Response:
+
+`{"message":"OK","errNo":0}`
+
+####2.1 获取活动
+
+接口地址：/api/activity/get/activity
+
+Request:
+
+Field|Type|Description
+-----|---|----
+token|String|活动发起者token
+activity_id|int|活动id
+
+	getActivity = {
+		token: "Hfyd7Nxcn",
+		activity_id: 233
+	};
+
+Response:
+
+Field|Type|Description
+-----|---|----
+title|String|活动标题
+description|String|活动描述
+deadline|ISOString|报名截止时间
+error|Error Type|错误信息
+invites|int(user_id) array|被邀请的好友
+activity_id|int|活动id
+timeLocations|TimeLocation Array|候选时间地点
+photo_urls|url array|活动图片
+status|int|活动状态
+
+status:
+
+Value|Description
+-|-
+0|邀请中
+1|邀请结束
+2|活动前and活动时（可以查看好友位置）
+3|活动结束
+
+	{
+	"title":"My Activity",
+	"description":"起来嗨！",
+	"deadline":"2011-10-05T14:48:00.000Z",
+	"error":{"message":"OK","errNo":0},
+	"invites":[32,43,2,54],
+	"activity_id":5432,
+	"timeLocations":[
+		{
+			"time":
+			{
+				"start_time": "2011-10-05T14:48:00.000Z",
+				"end_time": "2011-10-05T14:48:00.000Z"
+			},
+			"location":
+			{
+				"latitude": 123123.4324,
+				"longitude": 313213.4324,
+				"place": "Shanghai"
+			},
+			"activity_id": 5432,
+			"time_location_id": 231,
+			"votes": 2
+		},
+		{
+			"time":
+			{
+				"start_time": "2011-10-05T14:48:00.000Z",
+				"end_time": "2011-10-05T14:48:00.000Z"
+			},
+			"location":
+			{
+				"latitude": 123123.4324,
+				"longitude": 313213.4324,
+				"place": "Fudan"
+			},
+			"activity_id": 5432,
+			"time_location_id": 324,
+			"votes": 22
+		}],
+	"photo_urls":["vsrgerf/fef/fae","fsdfvsd/fsdfsd/few"],
+	"status":2
+	}
+
+####2.2 获取活动列表
+
+接口地址： 
+
+所有活动： /api/activity/get/list/all
+
+正在组织的活动： /api/activity/get/list/ongoing
+
+已结束的活动： /api/activity/get/list/finished
+
+Request:
+
+Field|Type|Description
+-----|---|----
+token|String|token
+activity_kind|int|所有活动（0），正在组织（1），已结束（2）
+
+	getAllActivity = {
+        token: "Hfyd7Nxcn",
+        activity_kind: 0
+    };
+
+Response:
+
+Field|Type|Description
+-----|---|----
+error|Error Type|错误信息
+activity_ids|int array|活动id数组
+
+`{"activity_ids":[321,432,12,31,15,8],"error":{"message":"OK","errNo":0}}`
+
+
+
+
+
+
+
+
+
+
+
+
 
 
