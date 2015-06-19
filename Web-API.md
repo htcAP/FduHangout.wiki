@@ -559,6 +559,27 @@ ErrNo|message
 2|活动不存在
 3|资源储存失败
 
+####1.6 结束邀请
+
+结束邀请只有活动发起者有权限执行
+
+到达deadline时也会结束邀请，此时默认选择票数最高的时间地点
+
+接口地址：/api/activity//post/decide
+
+Request:
+
+Field|Type|Description
+-----|---|----
+token|String|活动发起者token
+time_location_id|int|选择的时间地点
+
+Response:
+
+`{"message":"OK","errNo":0}`
+
+
+
 
 ####2.1 获取活动
 
