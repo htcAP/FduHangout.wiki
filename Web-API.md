@@ -578,6 +578,26 @@ Response:
 
 `{"message":"OK","errNo":0}`
 
+####1.7 给时间地点投票
+
+接口地址：/api/activity/post/vote
+
+Requset:
+
+Field|Type|Description
+-----|---|----
+token|String|投票者token
+time_location_id|int|投票的时间地点
+
+	decide = {
+        token: "Hfyd7Nxcn",//token
+        time_location_id: 213
+    };
+    
+Response:
+
+`{"message":"OK","errNo":0}`
+
 
 
 
