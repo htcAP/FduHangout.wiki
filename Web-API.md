@@ -766,3 +766,78 @@ ErrNo|message
 0|获取用户活动成功
 1|用户Token错误
 
+
+##四、定位
+
+####1. 上传自己的位置
+
+接口地址：/api/position/post
+
+Request: 
+
+Field|Type|Description
+-----|---|----
+token|String|token
+latitude|Double|latitude
+longitude|Double|longitude
+time|Integer|current time
+
+	postPositiion = {
+		token: "ff23U77W",
+		latitude: 4213.4234,
+		longitude: 32.4234,
+		time: 23423423
+	}
+
+Response:
+
+`{"message":"OK","errNo":0}`
+
+
+####1. 获取其他活动参与者的位置
+
+接口地址：/api/position/get
+
+Request: 
+
+Field|Type|Description
+-----|---|----
+token|String|token
+activity_id|int|activity id
+
+	getPosition = {
+		token: "fsref23",
+		activity_id: 7
+	}
+
+
+Response:
+
+Field|Type|Description
+-----|---|----
+error|Error Type|error
+positions|position array|其他人的地理信息
+
+	{
+	“error”:{"message":"OK","errNo":0},
+	"positions":[
+		{
+			user_id:1,
+			usermane:"fsdf",
+			photoURL:""gregve",
+			latitude:2314.1432,
+			longitude:12312.234
+		},
+		{
+			user_id:1,
+			usermane:"fsdf",
+			photoURL:""gregve",
+			latitude:2314.1432,
+			longitude:12312.234
+		}
+		]
+	}
+
+
+
+
