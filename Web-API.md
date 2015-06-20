@@ -722,22 +722,22 @@ ErrNo|message
 
 接口地址： 
 
-所有活动： /api/activity/get/list/all
+全局所有活动： /api/activity/get/list/all
 
-正在组织的活动： /api/activity/get/list/ongoing
+当前用户正在组织的活动： /api/activity/get/list/ongoing
 
-已结束的活动： /api/activity/get/list/finished
+当前用户已结束的活动： /api/activity/get/list/finished
 
 Request:
 
 Field|Type|Description
 -----|---|----
-token|String|token
-activity_kind|int|所有活动（0），正在组织（1），已结束（2）
+user_id|int|get the user's activities
 
-	getAllActivity = {
-        token: "Hfyd7Nxcn",
-        activity_kind: 0
+'Note: ignore user_id when requesting all activcities'
+
+	getActivityList = {
+        user_id: 31
     };
 
 Response:
@@ -745,9 +745,19 @@ Response:
 Field|Type|Description
 -----|---|----
 error|Error Type|错误信息
-activity_ids|int array|活动id数组
+activities|info array|活动简介数组
 
-`{"activity_ids":[321,432,12,31,15,8],"error":{"message":"OK","errNo":0}}`
+
+	{"activities":[
+		{
+			"title": "balabala",
+			"description": "bjrefaewf",
+			"startTime": 234242342123,
+			"location": "shanghai",
+			"activity_id": 7,
+			"status": 3
+		}
+	],"error":{"message":"OK","errNo":0}}`
 
 
 
