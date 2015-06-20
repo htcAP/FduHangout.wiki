@@ -369,12 +369,10 @@ users|User Type|users whose phone has registered
 
 Field|Type|Description
 -----|---|----
-type|String|文件类型
 data|String(Base64)|照片数据
 
 
 	image = {
-		type: "png",
 		data: "c7zwebr32BDSAxV67THGyguB6t5YgF36erDfgC2GH......."
 	};
 	
@@ -574,6 +572,11 @@ Field|Type|Description
 token|String|活动发起者token
 time_location_id|int|选择的时间地点
 
+	decide = {
+        token: "Hfyd7Nxcn",//token
+        time_location_id: 213
+    };
+
 Response:
 
 `{"message":"OK","errNo":0}`
@@ -589,7 +592,7 @@ Field|Type|Description
 token|String|投票者token
 time_location_id|int|投票的时间地点
 
-	decide = {
+	vote = {
         token: "Hfyd7Nxcn",//token
         time_location_id: 213
     };
