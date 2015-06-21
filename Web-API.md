@@ -755,7 +755,8 @@ activities|info array|活动简介数组
 			"startTime": 234242342123,
 			"location": "shanghai",
 			"activity_id": 7,
-			"status": 3
+			"status": 3,
+                        "url": "fsfsd"
 		}
 	],"error":{"message":"OK","errNo":0}}`
 
