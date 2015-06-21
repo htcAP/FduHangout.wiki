@@ -724,9 +724,9 @@ ErrNo|message
 
 全局所有活动： /api/activity/get/list/all
 
-当前用户正在组织的活动： /api/activity/get/list/ongoing
+当前用户的活动： /api/activity/get/list/mine
 
-当前用户已结束的活动： /api/activity/get/list/finished
+当前用户好友的活动： /api/activity/get/list/friend
 
 Request:
 
@@ -734,7 +734,7 @@ Field|Type|Description
 -----|---|----
 user_id|int|get the user's activities
 
-'Note: ignore user_id when requesting all activcities'
+'Note: ignore user_id when requesting all activities'
 
 	getActivityList = {
         user_id: 31
