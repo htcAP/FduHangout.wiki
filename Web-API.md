@@ -361,6 +361,66 @@ users|User Type|users whose phone has registered
 		}]
 	}
 
+
+####10.获取好友邀请
+
+接口地址：/api/user/get/list/friend_request
+
+Request:
+
+`{token:"dfsdffsd"}`
+
+Response:
+
+	{
+	"error":{"message":"OK","errNo":0},
+	"users":
+		[{
+		"user_id":24,
+		"phone":"12345678901",
+		"username":"htc",
+		"signature":"汪！",
+		"is_my_friend":true,
+		"error":{"message":"OK","errNo":0}
+		},{
+		"user_id":24,
+		"phone":"12345678901",
+		"username":"htc",
+		"signature":"汪！",
+		"is_my_friend":true,
+		"error":{"message":"OK","errNo":0}
+		}]
+	}
+
+####11.获取活动邀请
+
+接口地址：/api/user/get/list/activity_request
+
+Request:
+
+`{token:"dfsdffsd"}`
+
+Response:
+
+Field|Type|Description
+-----|---|----
+error|Error Type|错误信息
+activities|info array|活动简介数组
+
+
+	{"activities":[
+		{
+			"title": "balabala",
+			"description": "bjrefaewf",
+			"startTime": 234242342123,
+			"location": "shanghai",
+			"activity_id": 7,
+			"status": 3,
+                        "url": "fsfsd"
+		}
+	],"error":{"message":"OK","errNo":0}}`
+
+
 ---
 
 ##二、照片上传
@@ -390,7 +450,8 @@ error|Error|error message
 
 ####1.1 活动发布
 
-接口地址：
+接口地址：/api/activity/post/new
+
 
 Request:
 
@@ -795,7 +856,7 @@ Response:
 `{"message":"OK","errNo":0}`
 
 
-####1. 获取其他活动参与者的位置
+####2. 获取其他活动参与者的位置
 
 接口地址：/api/position/get
 
