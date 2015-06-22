@@ -394,7 +394,7 @@ Response:
 
 ####11.获取活动邀请
 
-接口地址：/api/user/get/list/activity_request
+接口地址：/api/activity/get/list/activity_request
 
 Request:
 
