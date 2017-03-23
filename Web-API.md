@@ -1,9 +1,9 @@
-#前后端交互接口
+# 前后端交互接口
 ---
 
-##一、用户
+## 一、用户
 
-####1. 登录
+#### 1. 登录
 
 接口地址：/api/user/login/common
 
@@ -44,7 +44,7 @@ ErrNo|message
 
 
 ---
-####2. 注册
+#### 2. 注册
 
 接口地址：/api/user/register
 
@@ -81,7 +81,7 @@ ErrNo|message
 ---
 以下不可靠
 
-####3. 好友
+#### 3. 好友
 
 接口地址: 
 
@@ -146,7 +146,7 @@ ErrNo|message
 
 ---
 
-####4. 用户签名
+#### 4. 用户签名
 
 
 接口地址：/api/user/signature
@@ -168,7 +168,7 @@ Response:
 `{"message":"OK","errNo":0}`
 
 
-####5. 获取用户信息
+#### 5. 获取用户信息
 
 接口地址：/api/user/get/user
 
@@ -206,7 +206,7 @@ error|Error Type|error message
 	"error":{"message":"OK","errNo":0}
 	}
 
-####6. 获取用户好友列表
+#### 6. 获取用户好友列表
 
 接口地址：/api/user/get/friend_list
 
@@ -250,7 +250,7 @@ friend_list|User Array|the array of friends
 		}]
 	}
 
-####7. 修改签名
+#### 7. 修改签名
 
 接口地址：/api/user/signature
 
@@ -271,7 +271,7 @@ Response:
 
 `{"message":"OK","errNo":0}`
 
-####8. 搜索用户
+#### 8. 搜索用户
 
 接口地址：/api/user/search
 
@@ -316,7 +316,7 @@ users|User Type|all matched users
 		}]
 	}
 
-####9. 导入通讯录
+#### 9. 导入通讯录
 
 接口地址：/api/user/search_contact
 
@@ -362,7 +362,7 @@ users|User Type|users whose phone has registered
 	}
 
 
-####10.获取好友邀请
+#### 10.获取好友邀请
 
 接口地址：/api/user/get/list/friend_request
 
@@ -392,7 +392,7 @@ Response:
 		}]
 	}
 
-####11.获取活动邀请
+#### 11.获取活动邀请
 
 接口地址：/api/activity/get/list/activity_request
 
@@ -423,7 +423,7 @@ activities|info array|活动简介数组
 
 ---
 
-##二、照片上传
+## 二、照片上传
 
 接口地址：/api/image/upload
 
@@ -446,9 +446,9 @@ error|Error|error message
 `{"error":{"message":"OK","errNo":0},"url":null}`
 
 ---
-##三、活动
+## 三、活动
 
-####1.1 活动发布
+#### 1.1 活动发布
 
 接口地址：/api/activity/post/new
 
@@ -481,7 +481,7 @@ ErrNo|message
 
 ---
 
-####1.2 邀请好友
+#### 1.2 邀请好友
 
 接口地址： /api/activity/post/invite
 
@@ -513,7 +513,7 @@ ErrNo|message
 
 
 
-####1.3 回复邀请
+#### 1.3 回复邀请
 
 接口地址：/api/activity/post/reply_invite
 
@@ -546,7 +546,7 @@ ErrNo|message
 
 
 
-####1.4 添加时间地点
+#### 1.4 添加时间地点
 
 接口地址: /api/activity/post/time_location
 
@@ -588,7 +588,7 @@ ErrNo|message
 
 
 
-####1.5 添加活动照片
+#### 1.5 添加活动照片
 
 接口地址：/api/activity/post/photo
 
@@ -618,7 +618,7 @@ ErrNo|message
 2|活动不存在
 3|资源储存失败
 
-####1.6 结束邀请
+#### 1.6 结束邀请
 
 结束邀请只有活动发起者有权限执行
 
@@ -642,7 +642,7 @@ Response:
 
 `{"message":"OK","errNo":0}`
 
-####1.7 给时间地点投票
+#### 1.7 给时间地点投票
 
 接口地址：/api/activity/post/vote
 
@@ -665,7 +665,7 @@ Response:
 
 
 
-####2.1 获取活动
+#### 2.1 获取活动
 
 接口地址：/api/activity/get/activity
 
@@ -779,7 +779,7 @@ ErrNo|message
 
 
 
-####2.2 获取活动列表
+#### 2.2 获取活动列表
 
 接口地址： 
 
@@ -829,9 +829,9 @@ ErrNo|message
 1|用户Token错误
 
 
-##四、定位
+## 四、定位
 
-####1. 上传自己的位置
+#### 1. 上传自己的位置
 
 接口地址：/api/position/post
 
@@ -856,7 +856,7 @@ Response:
 `{"message":"OK","errNo":0}`
 
 
-####2. 获取其他活动参与者的位置
+#### 2. 获取其他活动参与者的位置
 
 接口地址：/api/position/get
 
